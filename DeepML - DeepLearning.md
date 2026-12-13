@@ -137,7 +137,7 @@ The last layer of my neural network provides the logits for my classes that are 
 
 ## Eqn and Derivatives of common activation functions
 
-Sigmoid and Derivative
+### Sigmoid and Derivative
 
 $$
 \sigma(x) = \frac{1}{1+e^{-x}}
@@ -147,7 +147,23 @@ $$
 \sigma'(x) = \sigma(x)(1-\sigma(x))
 $$
 
-Tanh and Derivative
+### Softmax 
+
+$$
+q_i = \frac{e^{z_i}}{\sum_j e^{z_j}}
+$$
+
+- can take log but at huge numbers it would become $\infty$
+- hence subtract it with max(z) to make it numerically stable
+
+$$
+q_i = log(\frac{e^{z_i-max(z)}}{\sum_j e^{z_j-max(z)}})
+$$
+
+- $Z_i$ is $i^{th}$ Logit and $q_i$ is $i^{th}$ Probability
+- shift invarient:
+
+### Tanh and Derivative
 
 $$
 \tanh(x) = \frac{e^x-e^{-x}}{e^x+e^{-x}}
@@ -157,7 +173,7 @@ $$
 \frac{d}{dx}\tanh(x) = 1-\tanh^2(x)
 $$
 
-Relu and Derivative
+### Relu and Derivative
 
 $$
 \operatorname{ReLU}(x) = \max(0,x)
@@ -170,6 +186,29 @@ $$
 1, & x > 0
 \end{cases}
 $$
+
+### Leaky ReLU
+
+$$
+\operatorname{LeakyReLU}(x,slope) =
+\begin{cases}
+x*slope, & x < 0 \\
+x & x > 0
+\end{cases}
+$$
+
+# Neural Network from scratch 
+
+## Knowing the basics:
+
+1. Set Random Weights to the Neural Network: `layer1.weight.copu_(my_weights)`  and `layer1.bais.copy_(my_bias)`
+2. to set the gradients to be tracked u need : `w.requires_grad_(True)`
+3. After one pass, we need to update the weights : `with torch.no_grad():` 
+
+## Forward Pass
+
+1. create an architecture 
+2. set your weights into the architecture 
 
 # Coding points :
 
@@ -194,7 +233,7 @@ np.sum(a, axis=1)
 
 - `torch.tensor(values, dtype=torch.float32)`
 - to make dattype into float `x.item()`
-- To make a scalar
+- If you have a scalar result and you want to track it's gradient : `x= torch.tensor(2.0, requires_grad=True) ` OR `x.requires_grad_(True)` trailing \_ (inplace)
 
 ### Shape
 
@@ -209,3 +248,12 @@ For example:
 - `(4, 3, 224, 224)` could represent 4 RGB images, each 224 × 224 pixels.
 - `(4, 10)` could represent 4 samples, each with 10 features.
 - `(4, 3, 2)` could represent 4 matrices, each with 3 rows and 2 columns.
+
+### Autograd
+
+```
+ x = torch.tensor(x_value, dtype=torch.float32, requires_grad=True)
+    y= x**2 + 3*x + 2
+    y.backward()
+    return x.grad.item()
+```
