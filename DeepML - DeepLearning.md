@@ -257,7 +257,7 @@ np.sum(a, axis=1)
 
 ### Shape
 
-!\[\](./DeepML - DeepLearning/image_2.png)\[think of it as 4(dim=0) is batches 3(dim=1) is height ( #rows) 2(dim=2) is width ( #cols)
+![](./DeepML - DeepLearning/image_2.png)!\[\](./DeepML - DeepLearning/image_2.png)\[think of it as 4(dim=0) is batches 3(dim=1) is height ( #rows) 2(dim=2) is width ( #cols)
 
 OR
 
