@@ -1,7 +1,5 @@
 # DeepML - DeepLearning
 
-Text: https://www.deep-ml.com/paths
-
 # Gradient Decent
 
 $$
@@ -38,6 +36,21 @@ $$
 L(W \mid \text{Data}) = P(\text{Data} \mid W)
 $$
 
+- It means the likelihood of W, evaluated using the observed data.
+- how probable that observed data would be if those weights were used.
+
+Probability
+
+$$
+P(output = redcircle | W) 
+$$
+
+Likelihood
+
+$$
+L(W_i) = P( output = redcircle | W_i)
+$$
+
 Both are same, but different fixed and variable… which perspective u choose.
 
 $$
@@ -45,6 +58,14 @@ $$
 L(p)=p^8(1-p)^2
 
 $$
+
+### Linkedin post:
+
+Probability and likelihood are just two perspectives on same mathematical relationship.
+
+!\[\](./DeepML - DeepLearning/linkedin_probVSlikelihood.png)Let's say you trained a model, now the model weights are fixed. You would now calculate the "Probability" of getting a class.
+
+Let's say you're training a model, you know the "correct classes", which configuration (model weight) is "Likely" to explain our data
 
 ## Maxium Likelihood and Log Likelihood
 
@@ -118,10 +139,9 @@ CE evaluates a model based on how that Model is able assign “higher likelihood
 - lets say $y=[1,0,0]$and $q=[0.8,0.1,0.1]$
 - 
 
-  $$
+$$
 CE(y,q)=- [1*log(0.8)+0*log(0.1)+0*log(0.1)]
 $$
-  
 
 **Cross-entropy is the negative log-likelihood expressed using the true label distribution and predicted probability distribution**
 
@@ -133,7 +153,7 @@ How much information is required for our predicted proability distribution (q) t
 
 The last layer of my neural network provides the logits for my classes that are present. The logits are then passed through a softmax function, which essentially gives me probability, which is the Q, and then I will have actual labels y1 and y2. For getting the loss, for calculating gradient descent later on, I will require loss. For now, cross-entropy loss.
 
-![image.png](DeepML%20-%20DeepLearning/image.png)# Activation functions
+![image.png](DeepML%20-%20DeepLearning/image.png)\# Activation functions
 
 ## Eqn and Derivatives of common activation functions
 
@@ -147,7 +167,7 @@ $$
 \sigma'(x) = \sigma(x)(1-\sigma(x))
 $$
 
-### Softmax 
+### Softmax
 
 $$
 q_i = \frac{e^{z_i}}{\sum_j e^{z_j}}
@@ -197,18 +217,18 @@ x & x > 0
 \end{cases}
 $$
 
-# Neural Network from scratch 
+# Neural Network from scratch
 
 ## Knowing the basics:
 
-1. Set Random Weights to the Neural Network: `layer1.weight.copu_(my_weights)`  and `layer1.bais.copy_(my_bias)`
+1. Set Random Weights to the Neural Network: `layer1.weight.copu_(my_weights)` and `layer1.bais.copy_(my_bias)`
 2. to set the gradients to be tracked u need : `w.requires_grad_(True)`
-3. After one pass, we need to update the weights : `with torch.no_grad():` 
+3. After one pass, we need to update the weights : `with torch.no_grad():`
 
 ## Forward Pass
 
-1. create an architecture 
-2. set your weights into the architecture 
+1. create an architecture
+2. set your weights into the architecture
 
 # Coding points :
 
@@ -233,11 +253,11 @@ np.sum(a, axis=1)
 
 - `torch.tensor(values, dtype=torch.float32)`
 - to make dattype into float `x.item()`
-- If you have a scalar result and you want to track it's gradient : `x= torch.tensor(2.0, requires_grad=True) ` OR `x.requires_grad_(True)` trailing \_ (inplace)
+- If you have a scalar result and you want to track it's gradient : `x= torch.tensor(2.0, requires_grad=True) `OR `x.requires_grad_(True)` trailing \_ (inplace)
 
 ### Shape
 
-![](./DeepML - DeepLearning/image_2.png)\[think of it as 4(dim=0) is batches 3(dim=1) is height ( #rows) 2(dim=2) is width ( #cols)
+!\[\](./DeepML - DeepLearning/image_2.png)\[think of it as 4(dim=0) is batches 3(dim=1) is height ( #rows) 2(dim=2) is width ( #cols)
 
 OR
 
@@ -256,4 +276,5 @@ For example:
     y= x**2 + 3*x + 2
     y.backward()
     return x.grad.item()
+```(
 ```
