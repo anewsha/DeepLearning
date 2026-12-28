@@ -19,6 +19,47 @@ new weights = push the current weight matrix in a direction of “moving towards
 - Gradient means direction of the steepest acent
 - `Loss` is for one observation and `cost` is for whole dataset.
 
+## Numerical Gradient Decent
+
+> [!NOTE] 💡
+>  used for checking if the gradient calculations via backpropogation is correct or not
+
+$$
+\frac{\partial f}{\partial x_i}
+\approx
+\frac{f(x+\epsilon e_i)-f(x-\epsilon e_i)}{2\epsilon}
+
+$$
+
+- E : small perturbation value.
+
+- e_i : unit vector with 1 at coordinate i, zeros elsewhere.
+
+- <mark data-color="#ff8c0066" style="background-color: rgba(255, 140, 0, 0.4); color: inherit;">Perturb one weight at a time.</mark>
+
+- <mark data-color="#ff8c0066" style="background-color: rgba(255, 140, 0, 0.4); color: inherit;">Pass the </mark>**<mark data-color="#ff8c0066" style="background-color: rgba(255, 140, 0, 0.4); color: inherit;">entire perturbed tensor</mark>**<mark data-color="#ff8c0066" style="background-color: rgba(255, 140, 0, 0.4); color: inherit;"> to the function, not just the individual weight.</mark>
+
+- <mark data-color="#ff8c0066" style="background-color: rgba(255, 140, 0, 0.4); color: inherit;">use float64 precisions </mark>
+
+$$
+\text{Relative Error} =
+\frac{\|g_{\text{num}}-g_{\text{analytical}}\|_2}
+{\|g_{\text{num}}\|_2+\|g_{\text{analytical}}\|_2}
+
+$$
+
+```
+x = torch.tensor([[1., 2., 3.],
+                  [4., 5., 6.]])
+
+torch.unravel_index(torch.tensor(4), x.shape)
+# (tensor(1), tensor(1))
+```
+
+> [!TIP] ✅
+>  x.numel() → total number of elements.x.shape → tensor dimensions.torch.unravel_index(i, x.shape) → converts a flat index into multidimensional coordinatesx.clone() → creates an independent copy with separate memory.
+
+
 # Softmax, Cross entropy, Binary Cross Entropy, Log Likelihood
 
 ## Probability VS Likelihood
@@ -63,7 +104,7 @@ $$
 
 Probability and likelihood are just two perspectives on same mathematical relationship.
 
-!\[\](./DeepML - DeepLearning/linkedin_probVSlikelihood.png)Let's say you trained a model, now the model weights are fixed. You would now calculate the "Probability" of getting a class.
+![](./images/linkedin_probVSlikelihood.png)Let's say you trained a model, now the model weights are fixed. You would now calculate the "Probability" of getting a class.
 
 Let's say you're training a model, you know the "correct classes", which configuration (model weight) is "Likely" to explain our data
 
@@ -254,10 +295,14 @@ np.sum(a, axis=1)
 - `torch.tensor(values, dtype=torch.float32)`
 - to make dattype into float `x.item()`
 - If you have a scalar result and you want to track it's gradient : `x= torch.tensor(2.0, requires_grad=True) `OR `x.requires_grad_(True)` trailing \_ (inplace)
+- `x.numel()` → total number of elements.
+- `x.shape` → tensor dimensions.
+- `torch.unravel_index(i, x.shape)` → converts a flat index into multidimensional coordinates.
+- `x.clone()` → creates an independent copy with separate memory.
 
 ### Shape
 
-!\[\](./DeepML - DeepLearning/image_2.png)!\[\](./DeepML - DeepLearning/image_2.png)\[think of it as 4(dim=0) is batches 3(dim=1) is height ( #rows) 2(dim=2) is width ( #cols)
+![](./images/image_2.png)!\[\](./DeepML - DeepLearning/image_2.png) !\[\](./DeepML - DeepLearning/image_2.png)\[think of it as 4(dim=0) is batches 3(dim=1) is height ( #rows) 2(dim=2) is width ( #cols)
 
 OR
 
