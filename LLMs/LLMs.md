@@ -64,8 +64,7 @@ here is what i have understood till now:
 
 # Big Picture:
 
-<img src="./DeepML - DeepLearning/llm_big_pic.png" width="371" />1. Embedding lookup is basically W_e \* one-hot of the id. so only the E1,E2…E4 are selected and during training only these will be updated. 
-2. 
+<img src="./DeepML - DeepLearning/llm_big_pic.png" width="371" />1\. Embedding lookup is basically W_e \* one-hot of the id. so only the E1,E2…E4 are selected and during training only these will be updated. 2.
 
 ## Working Example :
 
@@ -74,7 +73,17 @@ here is what i have understood till now:
 - **<mark>d_model</mark>**<mark> </mark>= 512 ( E1 → \[ . .. .. 512 numbers\] this is in one vector)
 - **<mark>vocab_size</mark>**<mark> </mark>= 50,000
 - **<mark>Embedding</mark>** table ⇒ `vocab_size X d_model` is the number of parameters here = 25.6 M
-- **<mark>sequence_len</mark>** ⇒ num of tokens in this input = 5 `token*seq_len` 
+- **<mark>sequence_len</mark>** ⇒ num of tokens in this input = 5 `token*seq_len`
 - **<mark>Context</mark>** len ⇒ `max(token len)`
-- **<mark>Batch </mark>size** ⇒ `B` ⇒ how many seq are handled together 
+- **<mark>Batch </mark>size** ⇒ `B` ⇒ how many seq are handled together
 - 
+
+# Attention
+
+$$
+Attention Score= \frac{QK^t}{\sqrt{dm}}
+$$
+
+> [!IMPORTANT] 📌
+>  PYTORCH - dim=-1 for softmaxing: (apply softmax across Keys of A Query). → accross column as in: direction of operation is horizontal, hence a ROW's SUM = 1
+
