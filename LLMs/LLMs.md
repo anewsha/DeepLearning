@@ -84,6 +84,4 @@ $$
 Attention Score= \frac{QK^t}{\sqrt{dm}}
 $$
 
-> [!IMPORTANT] 📌
->  PYTORCH - dim=-1 for softmaxing: (apply softmax across Keys of A Query). → accross column as in: direction of operation is horizontal, hence a ROW's SUM = 1
-
+> \[!IMPORTANT\] 📌 PYTORCH - dim=-1 for softmaxing: (apply softmax across Keys of A Query). → accross column as in: direction of operation is horizontal, hence a ROW's SUM = 1
