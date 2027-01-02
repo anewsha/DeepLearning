@@ -84,4 +84,16 @@ $$
 Attention Score= \frac{QK^t}{\sqrt{dm}}
 $$
 
-> \[!IMPORTANT\] 📌 PYTORCH - dim=-1 for softmaxing: (apply softmax across Keys of A Query). → accross column as in: direction of operation is horizontal, hence a ROW's SUM = 1
+PYTORCH - dim=-1 for softmaxing: (apply softmax across Keys of A Query). → accross column as in: direction of operation is horizontal, hence a ROW's SUM = 1
+
+### Why KV cache?
+
+$$
+2 (K and V) × 8 heads × 64 per head × 1,000 tokens
+$$
+
+### K vs V, why cant they be same?
+
+### K?Q?V?
+
+### 

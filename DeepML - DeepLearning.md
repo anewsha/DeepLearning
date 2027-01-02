@@ -21,8 +21,7 @@ new weights = push the current weight matrix in a direction of “moving towards
 
 ## Numerical Gradient Decent
 
-> [!NOTE] 💡
->  used for checking if the gradient calculations via backpropogation is correct or not
+> \[!NOTE\] 💡 used for checking if the gradient calculations via backpropogation is correct or not
 
 $$
 \frac{\partial f}{\partial x_i}
@@ -39,7 +38,7 @@ $$
 
 - <mark data-color="#ff8c0066" style="background-color: rgba(255, 140, 0, 0.4); color: inherit;">Pass the </mark>**<mark data-color="#ff8c0066" style="background-color: rgba(255, 140, 0, 0.4); color: inherit;">entire perturbed tensor</mark>**<mark data-color="#ff8c0066" style="background-color: rgba(255, 140, 0, 0.4); color: inherit;"> to the function, not just the individual weight.</mark>
 
-- <mark data-color="#ff8c0066" style="background-color: rgba(255, 140, 0, 0.4); color: inherit;">use float64 precisions </mark>
+- <mark data-color="#ff8c0066" style="background-color: rgba(255, 140, 0, 0.4); color: inherit;">use float64 precisions</mark>
 
 $$
 \text{Relative Error} =
@@ -56,9 +55,7 @@ torch.unravel_index(torch.tensor(4), x.shape)
 # (tensor(1), tensor(1))
 ```
 
-> [!TIP] ✅
->  x.numel() → total number of elements.x.shape → tensor dimensions.torch.unravel_index(i, x.shape) → converts a flat index into multidimensional coordinatesx.clone() → creates an independent copy with separate memory.
-
+> \[!TIP\] ✅ x.numel() → total number of elements.x.shape → tensor dimensions.torch.unravel_index(i, x.shape) → converts a flat index into multidimensional coordinatesx.clone() → creates an independent copy with separate memory.
 
 # Softmax, Cross entropy, Binary Cross Entropy, Log Likelihood
 
@@ -270,6 +267,8 @@ $$
 
 1. create an architecture
 2. set your weights into the architecture
+
+## Backprop 
 
 # Coding points :
 
